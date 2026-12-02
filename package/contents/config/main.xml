@@ -64,6 +64,9 @@
     <entry name="CurrentCopyright" type="String">
       <default></default>
     </entry>
+    <entry name="CurrentPage" type="String">
+      <default></default>
+    </entry>
     <entry name="CurrentRemoteUrl" type="String">
       <default></default>
     </entry>

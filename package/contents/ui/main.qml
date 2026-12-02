@@ -24,6 +24,7 @@ Item {
     property string infoExplanation: ""
     property string infoCopyright: ""
     property string remoteUrl: ""
+    property string infoPage: ""
     // Set when the APOD of the requested day could not be displayed (video...).
     property string notice: ""
     property bool busy: false
@@ -279,6 +280,8 @@ Item {
         var choice = Apod.selectImage(entry, root.cfg.UseHd, root.cfg.VideoMode);
         if (!choice) {
             busy = false;
+            if (entry.page)
+                infoPage = entry.page; // "Open APOD web page" shows the video
             if (entry.media_type === "video")
                 notice = i18nd(domain, "The APOD of %1 is a video: %2", entry.date, entry.title);
             else
@@ -324,6 +327,7 @@ Item {
         infoExplanation = entry.explanation;
         infoCopyright = entry.copyright;
         remoteUrl = choice.url;
+        infoPage = entry.page || "";
         imageSource = source;
         showImage(source);
 
@@ -335,6 +339,7 @@ Item {
         cfg.CurrentExplanation = entry.explanation;
         cfg.CurrentCopyright = entry.copyright;
         cfg.CurrentRemoteUrl = choice.url;
+        cfg.CurrentPage = infoPage;
     }
 
     // ------------------------------------------------------------------ context menu
@@ -344,7 +349,11 @@ Item {
     }
 
     function action_openPage() {
-        Qt.openUrlExternally(Apod.pageUrl(infoDate));
+        var url = Apod.pageUrl(infoPage);
+        if (executable.valid)
+            executable.run(Apod.openBrowserCommand(url), function () {});
+        else
+            Qt.openUrlExternally(url);
     }
 
     function action_openImage() {
@@ -385,6 +394,7 @@ Item {
         infoExplanation = cfg.CurrentExplanation || "";
         infoCopyright = cfg.CurrentCopyright || "";
         remoteUrl = cfg.CurrentRemoteUrl || "";
+        infoPage = cfg.CurrentPage || "";
         if (imageSource !== "")
             currentImage.source = imageSource;
 

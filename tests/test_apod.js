@@ -27,11 +27,11 @@ test("isValidDate", () => {
 });
 
 test("urls", () => {
-    assert.strictEqual(Apod.scienceUrl(""), "https://science.nasa.gov/wp-json/wp/v2/apod-basic?per_page=1");
+    assert.strictEqual(Apod.scienceUrl(""), "https://science.nasa.gov/wp-json/wp/v2/apod-basic?per_page=1&orderby=date&order=desc");
     assert.strictEqual(Apod.scienceUrl("2026-12-02"), "https://science.nasa.gov/wp-json/wp/v2/apod-basic/261202");
     assert.strictEqual(Apod.apiUrl("", "2026-12-02"), "https://api.nasa.gov/planetary/apod?thumbs=true&api_key=DEMO_KEY&date=2026-12-02");
-    assert.strictEqual(Apod.pageUrl("2026-12-02"), "https://apod.nasa.gov/apod/ap261202.html");
-    assert.strictEqual(Apod.pageUrl(""), "https://apod.nasa.gov/apod/astropix.html");
+    assert.strictEqual(Apod.pageUrl("https://science.nasa.gov/image-article/apod-2026-december-2-x/"), "https://science.nasa.gov/image-article/apod-2026-december-2-x/");
+    assert.strictEqual(Apod.pageUrl(""), "https://science.nasa.gov/apod/");
 });
 
 test("normalizeScience: image", () => {
@@ -46,6 +46,34 @@ test("normalizeScience: image", () => {
     assert.strictEqual(e.copyright, "Jane & John");
     assert.strictEqual(e.hdurl, "https://x/img_big.jpg");
     assert.strictEqual(e.url, "https://x/img_big.jpg?w=960");
+});
+
+test("normalizeScience: real response shape (2026-12-02)", () => {
+    const e = Apod.normalizeScience({
+        date: "2026-12-02", post_id: 1, title: "The Curious Case of Abell 35",
+        permalink: "https://science.nasa.gov/image-article/apod-2026-december-2-the-curious-case-of-abell-35/",
+        media_type: "image", explanation: "<strong>Explanation:</strong> A nebula.<br><br><strong>Tomorrow's picture: </strong>x<br>",
+        credit: '<a href="http://x/">Someone</a>', copyright: '<a href="http://x/">Someone</a>',
+        url: "https://science.nasa.gov/image-article/apod-2026-december-2-the-curious-case-of-abell-35/",
+        hdurl: "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/Abell35.jpg?w=5733&h=4325&fit=clip",
+    });
+    assert.strictEqual(e.page, "https://science.nasa.gov/image-article/apod-2026-december-2-the-curious-case-of-abell-35/");
+    assert.strictEqual(e.explanation, "A nebula.");
+    assert.strictEqual(e.copyright, "Someone");
+    assert.strictEqual(Apod.selectImage(e, true, 0).url, "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/Abell35.jpg");
+    assert.strictEqual(Apod.selectImage(e, false, 0).url, "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/Abell35.jpg?w=960");
+    assert.strictEqual(Apod.fileName(e, Apod.selectImage(e, true, 0).url), "2026-12-02-The Curious Case of Abell 35.jpg");
+    // Self-hosted mp4 video, no YouTube: nothing to show, even in thumbnail mode.
+    const v = Apod.normalizeScience({ date: "2026-10-16", media_type: "video", hdurl: "",
+        url: "https://science.nasa.gov/image-article/apod-2026-october-16-chasing/",
+        basic_html: '<video><source src="https://assets.science.nasa.gov/content/dam/x.mp4" type="video/mp4"></video> <a href="https://www.youtube.com/user/eric72holland">credit</a>' });
+    assert.strictEqual(Apod.selectImage(v, true, Apod.VIDEO_THUMBNAIL), null);
+    assert.strictEqual(v.page, "https://science.nasa.gov/image-article/apod-2026-october-16-chasing/");
+});
+
+test("openBrowserCommand quotes the URL", () => {
+    const c = Apod.openBrowserCommand("https://x/a'b");
+    assert.ok(c.includes("'https://x/a'\\''b'"));
 });
 
 test("normalizeScience: video", () => {

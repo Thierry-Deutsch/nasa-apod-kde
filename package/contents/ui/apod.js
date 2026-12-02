@@ -60,7 +60,8 @@ function isValidDate(isoDate) {
 function scienceUrl(pinnedDate) {
     if (pinnedDate)
         return SCIENCE_URL + "/" + shortDate(pinnedDate);
-    return SCIENCE_URL + "?per_page=1";
+    // Without an explicit order the endpoint does NOT return the newest entry first.
+    return SCIENCE_URL + "?per_page=1&orderby=date&order=desc";
 }
 
 function apiUrl(apiKey, pinnedDate) {
@@ -70,11 +71,23 @@ function apiUrl(apiKey, pinnedDate) {
     return url;
 }
 
-/** Official APOD web page for a given date (falls back to today's page). */
-function pageUrl(isoDate) {
-    if (isoDate && /^\d{4}-\d{2}-\d{2}$/.test(isoDate))
-        return "https://apod.nasa.gov/apod/ap" + shortDate(isoDate) + ".html";
-    return "https://apod.nasa.gov/apod/astropix.html";
+/** Web page of an APOD entry (falls back to today's APOD page). */
+function pageUrl(page) {
+    if (page && /^https:\/\/[^\s]+$/.test(page))
+        return page;
+    return "https://science.nasa.gov/apod/";
+}
+
+/**
+ * Shell command that opens `url` in the web browser without going through KIO
+ * (KIO first downloads the page to guess its type, and science.nasa.gov may answer
+ * it with an error: "file or folder does not exist"). Falls back to xdg-open.
+ */
+function openBrowserCommand(url) {
+    var u = shellQuote(url);
+    return "for b in \"$BROWSER\" x-www-browser sensible-browser firefox chromium chromium-browser google-chrome brave-browser falkon konqueror; do "
+        + "if [ -n \"$b\" ] && command -v \"$b\" >/dev/null 2>&1; then setsid \"$b\" " + u + " >/dev/null 2>&1 & exit 0; fi; "
+        + "done; setsid xdg-open " + u + " >/dev/null 2>&1 & exit 0";
 }
 
 function firstEntry(response) {
@@ -96,9 +109,11 @@ function normalizeScience(response) {
     if (title && typeof title === "object") // plain WordPress shape {rendered: "..."}
         title = title.rendered;
     var out = {
+        page: e.permalink || (/\/image-article\//.test(e.url || "") ? e.url : ""),
         date: String(e.date || "").slice(0, 10),
         title: stripHtml(title),
-        explanation: stripHtml(e.explanation).replace(/^Explanation:\s*/, ""),
+        explanation: stripHtml(e.explanation).replace(/^Explanation:\s*/, "")
+            .replace(/\s*Tomorrow's picture:[\s\S]*$/, ""),
         copyright: stripHtml(e.copyright || e.credit || ""),
         media_type: e.media_type || "",
         url: e.url || "",
@@ -127,6 +142,7 @@ function normalizeApi(response) {
     if (e.error && e.error.message)
         throw new Error(e.error.message);
     return {
+        page: "",
         date: String(e.date || ""),
         title: stripHtml(e.title),
         explanation: stripHtml(e.explanation),
