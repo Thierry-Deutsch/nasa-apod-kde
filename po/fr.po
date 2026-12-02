@@ -1,0 +1,128 @@
+# French translation of the NASA APOD wallpaper.
+msgid ""
+msgstr ""
+"Project-Id-Version: nasa-apod-kde 0.1.0\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Current picture:"
+msgstr "Image actuelle :"
+
+msgid "None yet"
+msgstr "Aucune pour l'instant"
+
+msgid "Positioning:"
+msgstr "Positionnement :"
+
+msgid "Scaled and cropped"
+msgstr "Redimensionnée et rognée"
+
+msgid "Scaled, keep proportions"
+msgstr "Redimensionnée, proportions conservées"
+
+msgid "Scaled"
+msgstr "Redimensionnée"
+
+msgid "Centered"
+msgstr "Centrée"
+
+msgid "Tiled"
+msgstr "Mosaïque"
+
+msgid "Background color:"
+msgstr "Couleur de fond :"
+
+msgid "Select Background Color"
+msgstr "Choisir la couleur de fond"
+
+msgid "Resolution:"
+msgstr "Résolution :"
+
+msgid "Download the high definition picture"
+msgstr "Télécharger l'image en haute définition"
+
+msgid "When the APOD is a video:"
+msgstr "Quand l'APOD est une vidéo :"
+
+msgid "Keep the previous picture"
+msgstr "Garder l'image précédente"
+
+msgid "Use the video thumbnail (YouTube)"
+msgstr "Utiliser la miniature de la vidéo (YouTube)"
+
+msgid "Caption:"
+msgstr "Légende :"
+
+msgid "Show title, date and credit"
+msgstr "Afficher le titre, la date et le crédit"
+
+msgid "Also show the explanation"
+msgstr "Afficher aussi l'explication"
+
+msgid "Caption position:"
+msgstr "Position de la légende :"
+
+msgid "Top right"
+msgstr "En haut à droite"
+
+msgid "Bottom right"
+msgstr "En bas à droite"
+
+msgid "Top left"
+msgstr "En haut à gauche"
+
+msgid "Bottom left"
+msgstr "En bas à gauche"
+
+msgid "Check for a new picture every:"
+msgstr "Chercher une nouvelle image toutes les :"
+
+msgid "Show the APOD of:"
+msgstr "Afficher l'APOD du :"
+
+msgid "today (or YYYY-MM-DD)"
+msgstr "jour (ou AAAA-MM-JJ)"
+
+msgid "Download folder:"
+msgstr "Dossier de téléchargement :"
+
+msgid "api.nasa.gov key (fallback):"
+msgstr "Clé api.nasa.gov (secours) :"
+
+msgid "The picture comes from science.nasa.gov. api.nasa.gov is only used if that fails; a free personal key from api.nasa.gov avoids the strict limits of DEMO_KEY."
+msgstr "L'image vient de science.nasa.gov. api.nasa.gov n'est utilisé qu'en cas d'échec ; une clé personnelle gratuite obtenue sur api.nasa.gov évite les limites strictes de DEMO_KEY."
+
+msgid "Cannot reach NASA APOD, retrying in 10 minutes."
+msgstr "Impossible de joindre NASA APOD, nouvel essai dans 10 minutes."
+
+msgid "Unexpected answer from NASA APOD: %1"
+msgstr "Réponse inattendue de NASA APOD : %1"
+
+msgid "The APOD of %1 is a video: %2"
+msgstr "L'APOD du %1 est une vidéo : %2"
+
+msgid "The APOD of %1 cannot be used as a wallpaper (%2)."
+msgstr "L'APOD du %1 ne peut pas servir de fond d'écran (%2)."
+
+msgid "Today's APOD is a video, showing its thumbnail."
+msgstr "L'APOD du jour est une vidéo, sa miniature est affichée."
+
+msgid "Refresh NASA picture of the day"
+msgstr "Actualiser la photo du jour de la NASA"
+
+msgid "Open APOD web page"
+msgstr "Ouvrir la page web de l'APOD"
+
+msgid "Open wallpaper image"
+msgstr "Ouvrir l'image du fond d'écran"
+
+msgid "Open download folder"
+msgstr "Ouvrir le dossier de téléchargement"
+
+msgid "%1 hour"
+msgid_plural "%1 hours"
+msgstr[0] "%1 heure"
+msgstr[1] "%1 heures"

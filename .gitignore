@@ -1,0 +1,3 @@
+*.mo
+*.plasmoid
+node_modules/

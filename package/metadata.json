@@ -1,0 +1,25 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Thierry Deutsch"
+            }
+        ],
+        "Description": "Astronomy Picture of the Day from NASA as wallpaper, updated every day",
+        "Description[fr]": "La photo astronomique du jour de la NASA en fond d'écran, mise à jour chaque jour",
+        "EnabledByDefault": true,
+        "Icon": "preferences-desktop-wallpaper",
+        "Id": "io.github.thierrydeutsch.nasaapod",
+        "License": "GPL-3.0+",
+        "Name": "NASA APOD",
+        "Name[fr]": "NASA APOD",
+        "ServiceTypes": [
+            "Plasma/Wallpaper"
+        ],
+        "Version": "0.1.0",
+        "Website": "https://github.com/Thierry-Deutsch/nasa-apod-kde"
+    },
+    "KPackageStructure": "Plasma/Wallpaper",
+    "X-Plasma-API": "declarativeappletscript",
+    "X-Plasma-MainScript": "ui/main.qml"
+}
