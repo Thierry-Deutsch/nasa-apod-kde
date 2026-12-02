@@ -71,6 +71,16 @@ test("normalizeScience: real response shape (2026-12-02)", () => {
     assert.strictEqual(v.page, "https://science.nasa.gov/image-article/apod-2026-october-16-chasing/");
 });
 
+test("fetchCommand prints the body", () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "apod-"));
+    const f = path.join(tmp, "a.json");
+    fs.writeFileSync(f, '[{"date":"2026-12-02"}]');
+    const out = execFileSync("sh", ["-c", Apod.fetchCommand("file://" + f, "1-2")], { encoding: "utf8" });
+    assert.deepStrictEqual(JSON.parse(out), [{ date: "2026-12-02" }]);
+    assert.throws(() => execFileSync("sh", ["-c", Apod.fetchCommand("file://" + tmp + "/missing", 3)], { stdio: "pipe" }));
+    fs.rmSync(tmp, { recursive: true });
+});
+
 test("openBrowserCommand quotes the URL", () => {
     const c = Apod.openBrowserCommand("https://x/a'b");
     assert.ok(c.includes("'https://x/a'\\''b'"));

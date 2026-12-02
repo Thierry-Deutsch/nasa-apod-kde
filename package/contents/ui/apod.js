@@ -196,6 +196,19 @@ function fileName(entry, url) {
     return (entry.date || "unknown-date") + "-" + (title || "apod") + "." + ext;
 }
 
+/**
+ * Shell command that prints the body of `url` on stdout (curl, or wget).
+ * Used instead of XMLHttpRequest because Plasma routes QML network requests
+ * through KIO, which science.nasa.gov does not answer like a normal client.
+ * `tag` makes the command unique (the data engine keys sources by command).
+ */
+function fetchCommand(url, tag) {
+    var u = shellQuote(String(url).replace(/ /g, "%20"));
+    return "if command -v curl >/dev/null 2>&1; then "
+        + "curl -fsSL --retry 2 --connect-timeout 20 --max-time 90 -H 'Accept: application/json' " + u + "; "
+        + "else wget -q -T 60 -O - " + u + "; fi # " + (tag || 0);
+}
+
 /** Quotes a string for a POSIX shell. */
 function shellQuote(s) {
     return "'" + String(s).replace(/'/g, "'\\''") + "'";

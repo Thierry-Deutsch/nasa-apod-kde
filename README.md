@@ -94,7 +94,7 @@ En cas d'erreur réseau, un nouvel essai a lieu 10 minutes plus tard, et l'image
 Les messages du fond d'écran sont préfixés par `nasa-apod` dans le journal de Plasma :
 
 ```bash
-journalctl --user -b | grep nasa-apod
+journalctl --user -b | grep -E "nasa-apod|kf.kio|nasaapod"
 ```
 
 Pour tester sans redémarrer toute la session : `plasmashell --replace &` dans un terminal affiche les messages directement.

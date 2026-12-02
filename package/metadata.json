@@ -16,7 +16,7 @@
         "ServiceTypes": [
             "Plasma/Wallpaper"
         ],
-        "Version": "0.1.1",
+        "Version": "0.1.2",
         "Website": "https://github.com/Thierry-Deutsch/nasa-apod-kde"
     },
     "KPackageStructure": "Plasma/Wallpaper",

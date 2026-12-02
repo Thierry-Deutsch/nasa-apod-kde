@@ -210,6 +210,30 @@ Item {
     }
 
     function fetchJson(url, gen, onSuccess, onFailure) {
+        if (!executable.valid) {
+            fetchJsonXhr(url, gen, onSuccess, onFailure);
+            return;
+        }
+        executable.run(Apod.fetchCommand(url, gen + "-" + Date.now()), function (exitCode, stdout, stderr) {
+            if (gen !== root.generation)
+                return;
+            if (exitCode !== 0) {
+                onFailure("exit code " + exitCode + " " + String(stderr || "").trim());
+                return;
+            }
+            var json;
+            try {
+                json = JSON.parse(stdout);
+            } catch (e) {
+                onFailure("invalid JSON: " + e);
+                return;
+            }
+            onSuccess(json);
+        });
+    }
+
+    // Fallback when the "executable" data engine is missing (goes through KIO).
+    function fetchJsonXhr(url, gen, onSuccess, onFailure) {
         var xhr = new XMLHttpRequest();
         xhr.onreadystatechange = function () {
             if (xhr.readyState !== XMLHttpRequest.DONE || gen !== root.generation)
